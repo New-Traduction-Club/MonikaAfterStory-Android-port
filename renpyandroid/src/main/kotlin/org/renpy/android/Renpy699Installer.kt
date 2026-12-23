@@ -50,10 +50,10 @@ object Renpy699Installer {
                 try {
                     context.getString(resId)
                 } catch (e: Exception) {
-                    "1797885c5794ccae80ef4ea500ed1e6e"
+                    "b8c10223cc28d71da10ac6fe18bf1a81"
                 }
             } else {
-                "1797885c5794ccae80ef4ea500ed1e6e"
+                "b8c10223cc28d71da10ac6fe18bf1a81"
             }
 
             File(gameDir, ".runtime_699.version").writeText(VERSION)

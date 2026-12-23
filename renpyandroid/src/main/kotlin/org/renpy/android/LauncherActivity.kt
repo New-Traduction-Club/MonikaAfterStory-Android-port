@@ -1654,7 +1654,7 @@ class LauncherActivity : BaseActivity() {
         Thread {
             var sanitizeError: IOException? = null
             try {
-                // ensureAndroidMasbaseBootstrapScript()
+                ensureAndroidMasbaseBootstrapScript()
                 removeUtf8CodingDeclarationsInPythonPackages()
                 ensureCaCertBundle()
             } catch (e: IOException) {
@@ -1697,9 +1697,13 @@ class LauncherActivity : BaseActivity() {
     private fun ensureAndroidMasbaseBootstrapScript() {
         val installDir = File(filesDir, "monikaafterstory-masl-edition")
         val gameDir = File(installDir, "game")
-        if (!gameDir.exists() && !gameDir.mkdirs()) {
-            throw IOException("Unable to create game directory")
+        val submodsDir = File(gameDir, "Submods")
+        if (!submodsDir.exists() && !submodsDir.mkdirs()) {
+            throw IOException("debug)
         }
+
+        File(gameDir, "zz_android_masbase_bootstrap.rpy").delete()
+        File(gameDir, "zz_android_masbase_bootstrap.rpyc").delete()
 
         val escapedBasePath = installDir.absolutePath
             .replace("\\", "\\\\")
@@ -1710,7 +1714,7 @@ class LauncherActivity : BaseActivity() {
                 ANDROID_MASBASE = os.environ.get("ANDROID_MASBASE", os.environ.get("ANDROID_PRIVATE", "$escapedBasePath"))
         """.trimIndent() + "\n"
 
-        val bootstrapFile = File(gameDir, "zz_android_masbase_bootstrap.rpy")
+        val bootstrapFile = File(submodsDir, "zz_android_masbase_bootstrap.rpy")
         if (!bootstrapFile.exists() || bootstrapFile.readText(Charsets.UTF_8) != bootstrapScript) {
             bootstrapFile.writeText(bootstrapScript, Charsets.UTF_8)
         }
