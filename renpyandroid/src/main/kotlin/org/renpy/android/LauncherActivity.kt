@@ -1699,7 +1699,7 @@ class LauncherActivity : BaseActivity() {
         val gameDir = File(installDir, "game")
         val submodsDir = File(gameDir, "Submods")
         if (!submodsDir.exists() && !submodsDir.mkdirs()) {
-            throw IOException("debug)
+            throw IOException("debug")
         }
 
         File(gameDir, "zz_android_masbase_bootstrap.rpy").delete()
