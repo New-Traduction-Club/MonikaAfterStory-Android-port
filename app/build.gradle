@@ -19,7 +19,7 @@ android {
         applicationId "com.z.mas.portby.just6889"
         minSdkVersion 21
         targetSdkVersion 37
-        versionCode 1757713338
+        versionCode 1757713339
         versionName "3.0.3"
         ndk {
             abiFilters "armeabi-v7a", "arm64-v8a", "x86_64"
