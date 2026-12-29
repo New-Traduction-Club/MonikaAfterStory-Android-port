@@ -856,6 +856,8 @@ public class PythonSDLActivity extends SDLActivity {
             final int takeFlags = resultData.getFlags()
                     & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
             getContentResolver().takePersistableUriPermission(uri, takeFlags);
+        } else if (requestCode == MaicaAndroidBridge.REQUEST_CODE_PICK_IMAGE) {
+            MaicaAndroidBridge.handleImagePickResult(this, resultCode, resultData);
         }
 
         super.onActivityResult(requestCode, resultCode, resultData);
@@ -868,6 +870,19 @@ public class PythonSDLActivity extends SDLActivity {
         intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION
                 | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
         activity.startActivityForResult(intent, REQUEST_CODE_OPEN_DOCUMENT_TREE);
+    }
+
+    public static int openImagePicker() {
+        Activity activity = mActivity != null ? mActivity : mSingleton;
+        return MaicaAndroidBridge.openImagePicker(activity);
+    }
+
+    public static boolean isImagePickDone(int requestId) {
+        return MaicaAndroidBridge.isImagePickDone(requestId);
+    }
+
+    public static String getPickedImagePath(int requestId) {
+        return MaicaAndroidBridge.getPickedImagePath(requestId);
     }
 
     public void updatePictureInPictureParams() {

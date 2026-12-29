@@ -1705,18 +1705,12 @@ class LauncherActivity : BaseActivity() {
         File(gameDir, "zz_android_masbase_bootstrap.rpy").delete()
         File(gameDir, "zz_android_masbase_bootstrap.rpyc").delete()
 
-        val escapedBasePath = installDir.absolutePath
-            .replace("\\", "\\\\")
-            .replace("\"", "\\\"")
-        val bootstrapScript = """
-            init -1000 python:
-                import os
-                ANDROID_MASBASE = os.environ.get("ANDROID_MASBASE", os.environ.get("ANDROID_PRIVATE", "$escapedBasePath"))
-        """.trimIndent() + "\n"
+        val bootstrapScript = MaicaAndroidBridge.buildBootstrapScript(installDir)
 
         val bootstrapFile = File(submodsDir, "zz_android_masbase_bootstrap.rpy")
         if (!bootstrapFile.exists() || bootstrapFile.readText(Charsets.UTF_8) != bootstrapScript) {
             bootstrapFile.writeText(bootstrapScript, Charsets.UTF_8)
+            File(submodsDir, "zz_android_masbase_bootstrap.rpyc").delete()
         }
     }
 
